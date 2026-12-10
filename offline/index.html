@@ -3,97 +3,73 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Bautista Suárez · Building something new</title>
+<title>Bautista Suárez · Working on it</title>
 <meta name="description" content="Bautista Suárez · Business Administration @ UTDT · Building with AI. Nueva web en construcción." />
-<meta property="og:title" content="Bautista Suárez · Building something new" />
+<meta property="og:title" content="Bautista Suárez · Working on it" />
 <meta property="og:description" content="Business Administration @ UTDT · Building with AI. Nueva web en construcción." />
+<meta property="og:image" content="https://bautistasuarez.netlify.app/hero.webp" />
 <style>
-  :root { --bg:#0a0a0a; --fg:#ededed; --dim:#6b6b6b; --acc:#7cf7c4; }
+  :root { --bg:#000; --fg:#ededed; --dim:#6b6b6b; --acc:#7cf7c4; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html,body { height:100%; background:var(--bg); color:var(--fg); }
+  html,body { min-height:100%; background:var(--bg); color:var(--fg); }
   body {
     font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    min-height:100vh; min-height:100dvh;
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+    overflow-x:hidden;
   }
-  /* moving grid */
-  .grid {
-    position:fixed; inset:-50%; z-index:0; pointer-events:none;
-    background-image:
-      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size:48px 48px;
-    transform: perspective(600px) rotateX(55deg);
-    animation: drift 14s linear infinite;
-    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 65%);
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 65%);
-  }
-  @keyframes drift { to { background-position: 0 480px, 0 480px; } }
-  .glow {
-    position:fixed; width:520px; height:520px; border-radius:50%; z-index:0;
-    background: radial-gradient(circle, rgba(124,247,196,.10), transparent 60%);
-    animation: pulse 6s ease-in-out infinite;
-  }
-  @keyframes pulse { 50% { transform:scale(1.15); opacity:.6; } }
-
-  main { position:relative; z-index:1; width:min(640px, 88vw); }
+  header { width:min(760px, 88vw); padding-top:clamp(48px, 12vh, 120px); text-align:center; }
   .who { font-size:12px; letter-spacing:.32em; color:var(--dim); text-transform:uppercase; }
   .who b { color:var(--fg); font-weight:600; }
   h1 {
-    margin-top:18px; font-size:clamp(28px, 6vw, 52px); font-weight:700; letter-spacing:-.02em; line-height:1.1;
+    margin-top:18px; font-size:clamp(34px, 7vw, 64px); font-weight:700; letter-spacing:-.02em; line-height:1.05;
     font-family: system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
   }
-  h1 .cursor { display:inline-block; width:.5em; height:.9em; background:var(--acc); margin-left:6px; vertical-align:-.08em; animation: blink 1s steps(1) infinite; }
+  h1 .dots span { animation: dot 1.4s infinite; opacity:0; }
+  h1 .dots span:nth-child(2) { animation-delay:.2s; }
+  h1 .dots span:nth-child(3) { animation-delay:.4s; }
+  @keyframes dot { 30%, 70% { opacity:1; } }
+  h1 .cursor { display:inline-block; width:.45em; height:.85em; background:var(--acc); margin-left:8px; vertical-align:-.06em; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity:0; } }
-
-  .bar { margin-top:28px; height:2px; background:rgba(255,255,255,.08); overflow:hidden; border-radius:2px; }
-  .bar span { display:block; height:100%; width:35%; background:linear-gradient(90deg, transparent, var(--acc), transparent); animation: load 2.2s ease-in-out infinite; }
-  @keyframes load { from { transform:translateX(-100%); } to { transform:translateX(290%); } }
-
-  .log { margin-top:22px; font-size:13px; line-height:1.9; color:var(--dim); min-height:7.6em; }
-  .log div { opacity:0; transform:translateY(4px); animation: show .35s forwards; }
+  .log { margin-top:22px; font-size:13px; color:var(--dim); height:1.6em; }
   .log .ok { color:var(--acc); }
-  @keyframes show { to { opacity:1; transform:none; } }
-
-  footer { margin-top:34px; font-size:12px; letter-spacing:.12em; color:var(--dim); display:flex; gap:22px; flex-wrap:wrap; }
-  footer a { color:var(--fg); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:2px; }
-  footer a:hover { border-color:var(--acc); color:var(--acc); }
-
+  .log .line { display:inline-block; animation: show .35s; }
+  @keyframes show { from { opacity:0; transform:translateY(4px); } }
+  nav { margin-top:22px; font-size:12px; letter-spacing:.12em; display:flex; gap:22px; justify-content:center; }
+  nav a { color:var(--fg); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:2px; }
+  nav a:hover { border-color:var(--acc); color:var(--acc); }
+  .hero { width:min(1100px, 100vw); margin-top:32px; }
+  .hero img, .hero video { display:block; width:100%; height:auto; }
   @media (max-width:520px) { .who { font-size:10.5px; letter-spacing:.18em; } }
-  @media (prefers-reduced-motion: reduce) {
-    .grid, .glow, .bar span, h1 .cursor { animation:none; }
-  }
+  @media (prefers-reduced-motion: reduce) { h1 .dots span, h1 .cursor { animation:none; opacity:1; } }
 </style>
 </head>
 <body>
-  <div class="grid"></div>
-  <div class="glow"></div>
-  <main>
+  <header>
     <div class="who"><b>Bautista Suárez</b> · Building with AI</div>
-    <h1>Building something new<span class="cursor"></span></h1>
-    <div class="bar"><span></span></div>
+    <h1>Working on it<span class="dots"><span>.</span><span>.</span><span>.</span></span><span class="cursor"></span></h1>
     <div class="log" id="log"></div>
-    <footer>
+    <nav>
       <a href="https://www.linkedin.com/in/bautista-suarez" target="_blank" rel="noopener">LINKEDIN</a>
       <a href="mailto:bautisuarez@gmail.com">MAIL</a>
-    </footer>
-  </main>
+    </nav>
+  </header>
+  <div class="hero">
+    <img src="hero.webp" alt="Robotitos armando una página web" width="1672" height="665" />
+  </div>
 <script>
   const steps = [
-    ["$ init nueva-web", ""],
     ["› pensando ideas nuevas", "ok"],
-    ["› entrenando el diseño", "ok"],
+    ["› diseñando la web", "ok"],
     ["› conectando proyectos", "ok"],
-    ["› deploy", "pronto…"],
+    ["› deploy", "pronto"],
   ];
   const log = document.getElementById("log");
   let i = 0;
   function tick() {
-    if (i === steps.length) { setTimeout(() => { log.innerHTML = ""; i = 0; tick(); }, 2600); return; }
-    const [t, s] = steps[i++];
-    const d = document.createElement("div");
-    d.innerHTML = t + (s ? ' <span class="ok">' + s + "</span>" : "");
-    log.appendChild(d);
-    setTimeout(tick, 900);
+    const [t, s] = steps[i % steps.length]; i++;
+    log.innerHTML = '<span class="line">' + t + ' <span class="ok">' + s + '</span></span>';
+    setTimeout(tick, 2200);
   }
   tick();
 </script>
