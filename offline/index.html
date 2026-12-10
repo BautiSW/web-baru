@@ -39,8 +39,7 @@
   nav a:hover { border-color:var(--acc); color:var(--acc); }
   .hero { width:min(1100px, 100vw, calc((100dvh - 290px) * 1.78)); min-width:min(560px, 100vw); margin-top:0; overflow:hidden;
     -webkit-mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent 100%); }
-  .hero video { display:block; width:100%; height:auto; transition:opacity .6s ease; filter:contrast(1.25) brightness(.92); }
-  .hero video.out { opacity:0; }
+  .hero video { display:block; width:100%; height:auto; filter:contrast(1.25) brightness(.92); }
   @media (max-width:520px) { .who { font-size:10.5px; letter-spacing:.18em; } .hero { width:100vw; min-width:0; } .hero video { width:160%; margin-left:-30%; } }
   @media (prefers-reduced-motion: reduce) { h1 .dots span, h1 .cursor { animation:none; opacity:1; } }
 </style>
@@ -57,7 +56,7 @@
     </nav>
   </header>
   <div class="hero">
-    <video id="hero" src="hero.mp4" poster="hero-poster.webp" muted playsinline autoplay preload="auto" width="1280" height="720" aria-label="Robotitos armando una página web"></video>
+    <video id="hero" src="hero.mp4" poster="hero-poster.webp" muted playsinline autoplay loop preload="auto" width="1280" height="720" aria-label="Robotitos armando una página web"></video>
   </div>
 <script>
   // Mensajitos que se escriben solos
@@ -77,13 +76,7 @@
   }
   type(msgs[0]);
 
-  // Video: los robotitos llegan, laburan y se van; pausa y vuelven
   const v = document.getElementById("hero");
-  v.addEventListener("ended", () => {
-    v.classList.add("out");
-    setTimeout(() => { v.currentTime = 0; }, 700);
-    setTimeout(() => { v.classList.remove("out"); v.play(); }, 2000);
-  });
   v.play().catch(() => {});
 </script>
 </body>
