@@ -7,7 +7,7 @@
 <meta name="description" content="Bautista Suárez · Business Administration @ UTDT · Building with AI. Nueva web en construcción." />
 <meta property="og:title" content="Bautista Suárez · Working on it" />
 <meta property="og:description" content="Business Administration @ UTDT · Building with AI. Nueva web en construcción." />
-<meta property="og:image" content="https://bautistasuarez.netlify.app/hero.webp" />
+<meta property="og:image" content="https://bautistasuarez.netlify.app/hero-poster.webp" />
 <style>
   :root { --bg:#000; --fg:#ededed; --dim:#6b6b6b; --acc:#7cf7c4; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -33,14 +33,15 @@
   @keyframes blink { 50% { opacity:0; } }
   .log { margin-top:22px; font-size:13px; color:var(--dim); height:1.6em; }
   .log .ok { color:var(--acc); }
-  .log .line { display:inline-block; animation: show .35s; }
-  @keyframes show { from { opacity:0; transform:translateY(4px); } }
+    @keyframes show { from { opacity:0; transform:translateY(4px); } }
   nav { margin-top:22px; font-size:12px; letter-spacing:.12em; display:flex; gap:22px; justify-content:center; }
   nav a { color:var(--fg); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:2px; }
   nav a:hover { border-color:var(--acc); color:var(--acc); }
-  .hero { width:min(1100px, 100vw); margin-top:32px; }
-  .hero img, .hero video { display:block; width:100%; height:auto; }
-  @media (max-width:520px) { .who { font-size:10.5px; letter-spacing:.18em; } }
+  .hero { width:min(1100px, 100vw, calc((100dvh - 290px) * 1.78)); min-width:min(560px, 100vw); margin-top:0; overflow:hidden;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent 100%); }
+  .hero video { display:block; width:100%; height:auto; transition:opacity .6s ease; filter:contrast(1.25) brightness(.92); }
+  .hero video.out { opacity:0; }
+  @media (max-width:520px) { .who { font-size:10.5px; letter-spacing:.18em; } .hero { width:100vw; min-width:0; } .hero video { width:160%; margin-left:-30%; } }
   @media (prefers-reduced-motion: reduce) { h1 .dots span, h1 .cursor { animation:none; opacity:1; } }
 </style>
 </head>
@@ -51,27 +52,39 @@
     <div class="log" id="log"></div>
     <nav>
       <a href="https://www.linkedin.com/in/bautista-suarez" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="https://instagram.com/bauti.suarez" target="_blank" rel="noopener">INSTAGRAM</a>
       <a href="mailto:bautisuarez@gmail.com">MAIL</a>
     </nav>
   </header>
   <div class="hero">
-    <img src="hero.webp" alt="Robotitos armando una página web" width="1672" height="665" />
+    <video id="hero" src="hero.mp4" poster="hero-poster.webp" muted playsinline autoplay preload="auto" width="1280" height="720" aria-label="Robotitos armando una página web"></video>
   </div>
 <script>
-  const steps = [
-    ["› pensando ideas nuevas", "ok"],
-    ["› diseñando la web", "ok"],
-    ["› conectando proyectos", "ok"],
-    ["› deploy", "pronto"],
+  // Mensajitos que se escriben solos
+  const msgs = [
+    "los robots están en eso",
+    "afinando detalles",
+    "café, código y un poco de IA",
+    "armando algo distinto",
+    "casi listo (o eso dicen los robots)",
   ];
   const log = document.getElementById("log");
-  let i = 0;
-  function tick() {
-    const [t, s] = steps[i % steps.length]; i++;
-    log.innerHTML = '<span class="line">' + t + ' <span class="ok">' + s + '</span></span>';
-    setTimeout(tick, 2200);
+  let m = 0;
+  function type(text, k = 0) {
+    log.textContent = "› " + text.slice(0, k);
+    if (k < text.length) return setTimeout(() => type(text, k + 1), 45);
+    setTimeout(() => { m = (m + 1) % msgs.length; type(msgs[m]); }, 2200);
   }
-  tick();
+  type(msgs[0]);
+
+  // Video: los robotitos llegan, laburan y se van; pausa y vuelven
+  const v = document.getElementById("hero");
+  v.addEventListener("ended", () => {
+    v.classList.add("out");
+    setTimeout(() => { v.currentTime = 0; }, 700);
+    setTimeout(() => { v.classList.remove("out"); v.play(); }, 2000);
+  });
+  v.play().catch(() => {});
 </script>
 </body>
 </html>
